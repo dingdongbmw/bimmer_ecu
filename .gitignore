@@ -1,0 +1,24 @@
+# Build intermediates & compiled binaries
+*.o
+*.ll
+*.c
+*.bin
+*.elf
+build/
+target/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+
+# Logs & raster image exports
+*.log
+*.png
+
+# Editor & OS artifacts
+.DS_Store
+*.swp
+*.swo
+*~

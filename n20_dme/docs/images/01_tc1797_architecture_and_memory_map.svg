@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" width="900" height="470" font-family="monospace, sans-serif">
+<rect width="900" height="470" fill="#0f172a"/>
+<rect x="0" y="0" width="900" height="52" fill="#1e293b"/>
+<text x="18" y="24" fill="#f8fafc" font-size="16" font-weight="bold">Infineon TriCore TC1797 — MEVD17.2.9 Architecture & Memory Map</text>
+<text x="18" y="42" fill="#94a3b8" font-size="11">180 MHz Superscalar MCU + PCP2 Coprocessor + 4 MB PFLASH + 128 KB DSPR + 64 KB DFLASH</text>
+
+    <rect x="20" y="70" width="410" height="170" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+    <text x="35" y="95" fill="#38bdf8" font-size="14" font-weight="bold">TriCore 1.3.1 Main CPU (180 MHz, 32-bit LE)</text>
+    <text x="35" y="116" fill="#e2e8f0" font-size="11">• Dual-pipeline Superscalar (A0-A15 addr, D0-D15 data)</text>
+    <text x="35" y="134" fill="#e2e8f0" font-size="11">• Hardware Context Save Areas (CSA) @ SAFE_CSA_BASE=0xD001D000</text>
+    <text x="35" y="152" fill="#e2e8f0" font-size="11">• BIV=0x8007B000 (Interrupt Vector) | BTV (Trap Vector)</text>
+    <text x="35" y="170" fill="#e2e8f0" font-size="11">• ENDINIT Watchdog (SCU_WDTCON0/1 @ 0xF0000520)</text>
+    <text x="35" y="192" fill="#fbbf24" font-size="11">• Runs 2ms cyclic_step() + UDS 0x22/0x19/0x2F/0x31 + DSM</text>
+    <text x="35" y="210" fill="#34d399" font-size="11">• Rust ELF: 60,855 B strictly inside swfl_00001bc9</text>
+
+    <rect x="450" y="70" width="430" height="170" rx="6" fill="#1e293b" stroke="#a78bfa" stroke-width="2"/>
+    <text x="465" y="95" fill="#a78bfa" font-size="14" font-weight="bold">PCP2 Coprocessor + GPTA0/1/LTCA2 Timers</text>
+    <text x="465" y="116" fill="#e2e8f0" font-size="11">• CMEM @ 0xF0060000 (128x16-bit microcode, CRC=0xDABE0327)</text>
+    <text x="465" y="134" fill="#e2e8f0" font-size="11">• PRAM @ 0xF0050000 (Ch0-Ch3 contexts &amp; mailboxes)</text>
+    <text x="465" y="152" fill="#e2e8f0" font-size="11">• 9x GPTA/LTCA2 TOS=1 Service Request Nodes (SRNs)</text>
+    <text x="465" y="170" fill="#e2e8f0" font-size="11">• Microsecond-accurate 60-2 crank tooth capture</text>
+    <text x="465" y="192" fill="#fbbf24" font-size="11">• Schedules 1P/2P/3P DI injection &amp; <=4500us ignition dwell</text>
+
+    <rect x="20" y="260" width="860" height="190" rx="6" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+    <text x="35" y="285" fill="#34d399" font-size="14" font-weight="bold">TC1797 Physical Address &amp; Memory Map (MEVD17.2.9)</text>
+    <rect x="35" y="300" width="195" height="62" fill="#0f172a" stroke="#38bdf8"/>
+    <text x="45" y="320" fill="#38bdf8" font-size="11" font-weight="bold">PFLASH (4 MB)</text>
+    <text x="45" y="336" fill="#cbd5e1" font-size="10">0x80000000..0x803FFFFF</text>
+    <text x="45" y="352" fill="#94a3b8" font-size="10">BTLD+OTP | ASW0/1 | CAL</text>
+
+    <rect x="245" y="300" width="195" height="62" fill="#0f172a" stroke="#fbbf24"/>
+    <text x="255" y="320" fill="#fbbf24" font-size="11" font-weight="bold">DSPR SRAM (128 KB)</text>
+    <text x="255" y="336" fill="#cbd5e1" font-size="10">0xD0000000..0xD001FFFF</text>
+    <text x="255" y="352" fill="#94a3b8" font-size="10">Structs &lt;0xD001D000 | CSA</text>
+
+    <rect x="455" y="300" width="195" height="62" fill="#0f172a" stroke="#f472b6"/>
+    <text x="465" y="320" fill="#f472b6" font-size="11" font-weight="bold">DFLASH NVM (64 KB)</text>
+    <text x="465" y="336" fill="#cbd5e1" font-size="10">0xAF000000..0xAF00FFFF</text>
+    <text x="465" y="352" fill="#94a3b8" font-size="10">ISN + NVM1 Adaptations</text>
+
+    <rect x="665" y="300" width="200" height="62" fill="#0f172a" stroke="#a78bfa"/>
+    <text x="675" y="320" fill="#a78bfa" font-size="11" font-weight="bold">SFR / MMIO Peripherals</text>
+    <text x="675" y="336" fill="#cbd5e1" font-size="10">0xF0000000..0xF030FFFF</text>
+    <text x="675" y="352" fill="#94a3b8" font-size="10">SCU, CAN, ERAY, FADC, P0-16</text>
+
+    <text x="35" y="395" fill="#e2e8f0" font-size="11">Peripherals: MultiCAN (PT-CAN/PT-CAN2 500kbps, 101 MOs) | FlexRay ERAY (0xF0010000, 80MHz, 62 MBs, Slot 103 EWS4)</text>
+    <text x="35" y="415" fill="#e2e8f0" font-size="11">Analog/ASIC: ADC0/1/2 (12-bit 0-5V) | FADC (0xF0100400 Knock DSP) | SSC0 (CY320/CJ125 SPI) | MSC0 (HDEV5 DI ASIC)</text>
+    <text x="35" y="435" fill="#94a3b8" font-size="10">Note: 0xA0000000..0xA03FFFFF is the uncached mirror of PFLASH 0x80000000..0x803FFFFF.</text>
+    
+</svg>
