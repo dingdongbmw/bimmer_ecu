@@ -4,7 +4,7 @@
 
 **Hardware Platform:** Bosch **MEVD17.2.9** (Infineon TriCore TC1797, 180 MHz CPU / 90 MHz peripheral bus, 4 MB PFLASH, 64 KB DFLASH, 128 KB DSPR, 64 KB PSPR, `PCP2` coprocessor, 211-pin automotive connector) running the BMW F30 328i **N20B20O0** 2.0L TwinScroll Turbocharged Direct-Injection inline-4 engine (firing order `1-3-4-2`, 245 hp / 350 Nm).
 
-**Companion Source Tree:** Every register address, bitmask, DSPR struct offset, and function name in this textbook maps 1-to-1 to `/tmp/opencode/bimmer_ecu/n20_dme/src/` (`lib.rs`, `regs.rs`, `scu.rs`, `ports.rs`, and the 21 subsystem drivers), `tc1797.ld`, `llvm_ir_to_c.py`, and `build_rust_dme.sh`.
+**Companion Source Tree:** Every register address, bitmask, DSPR struct offset, and function name in this textbook maps 1-to-1 to `n20_dme/src/` (`lib.rs`, `regs.rs`, `scu.rs`, `ports.rs`, and the 21 subsystem drivers), `tc1797.ld`, `llvm_ir_to_c.py`, and `build_rust_dme.sh`.
 
 ---
 
@@ -15,13 +15,13 @@
 | **00** | [`00_README_TABLE_OF_CONTENTS.md`](./00_README_TABLE_OF_CONTENTS.md) | **Master Index, Reading Roadmap & Glossary** — How to navigate this textbook, study plan by engineering background, and automotive/MCU terminology reference. |
 | **01** | [`01_primer_from_cpp_and_wrenches_to_ecu.md`](./01_primer_from_cpp_and_wrenches_to_ecu.md) | **Primer: From Java/C++ and Wrenches to a Bare-Metal Automotive ECU** — `no_std` determinism, MMIO volatile pointers, fixed-point integer math vs IEEE-754 floats, 2 ms vs crank-synchronous interrupts, automotive power electronics (pull-ups, low-side MOSFETs, inductive flyback, Hall vs VR sensors, 12 V ISO 7637 transients), and the physical 211-pin MEVD17.2.9 hardware architecture. |
 | **02** | [`02_tricore_tc1797_architecture_and_quirks.md`](./02_tricore_tc1797_architecture_and_quirks.md) | **Infineon TriCore TC1797 Architecture, Memory Map & Quirks** — TriCore 1.3.1 dual-pipeline ISA (`A0..A15`/`D0..D15`), Context Save Areas (`PCXI`/`FCX`/`LCX`, upper/lower context, `SAFE_CSA_BASE = 0xD001_D000`), `BIV = 0x8007_B000` / `BTV` traps, complete PFLASH/DSPR/DFLASH/SFR map, SCU 180 MHz PLL & `ENDINIT` password sequence, Port `P0..P16` muxing, and the `no_std` Rust → LLVM IR → `tricore-elf-gcc` build pipeline. |
-| **03** | [`03_crank_cam_sync_and_pcp2_timing.md`](./03_crank_cam_sync_and_pcp2_timing.md) | **60-2 Crankshaft & 4-Window Camshaft Sync, GPTA Timers & PCP2 Microcode** — Tooth-period decoding, missing-tooth gap detection, 720° cycle phase lock, `GPTA0`/`GPTA1`/`LTCA2` compare channels, and offloading microsecond-accurate crank events to the TC1797 `PCP2` coprocessor. |
-| **04** | [`04_fuel_injection_ignition_and_knock.md`](./04_fuel_injection_ignition_and_knock.md) | **Direct Injection (HDEV5), IGBT Ignition Dwell & FADC Knock DSP** — 65 V peak-and-hold solenoid profiles, `MSC0` bank control, HPFP MSV cam-lobe metering, battery-compensated dwell tables, and crank-windowed `FADC` knock filtering with per-cylinder spark retard. |
-| **05** | [`05_air_path_valvetronic_vanos_and_turbo.md`](./05_air_path_valvetronic_vanos_and_turbo.md) | **Air Path Mechatronics: Valvetronic III, Dual VANOS, EWG & Thermal** — Eccentric-shaft BLDC lift control (`0.30..9.90 mm`), hydraulic intake/exhaust cam phasers, electronic wastegate boost control & `>240 kPa` overboost cutoff, `ASC0` 1200-baud BSD electric water pump, and map-controlled thermostat (`KFK`). |
-| **06** | [`06_sensors_analog_spi_asics_and_plausibility.md`](./06_sensors_analog_spi_asics_and_plausibility.md) | **Analog/Digital Sensors, CY320/CJ125 SPI ASICs & Plausibility Diagnostics** — `ADC0..2` 12-bit SAR conversion, Bosch `CY320` Q&A watchdog & power-stage fault readback (`SSC0`), `CJ125` LSU 4.9 wideband lambda controller (`SSC1`), and all 24 electrical/rationality sensor monitors (`M00..M23`). |
-| **07** | [`07_engine_control_calmaps_adaptations_and_variants.md`](./07_engine_control_calmaps_adaptations_and_variants.md) | **Closed-Loop Control, 3D Calibration Maps, Adaptations & Variants** — Torque-based engine management, pure-integer bilinear 3D map interpolation + CAL-flash overrides (`0x801F_F000`), wall-wetting & DFCO transients, `DFLASH` NVM fuel/knock adaptations, and N20/N26/8HP/6MT/xDrive variant coding. |
-| **08** | [`08_vehicle_networks_ews4_uds_and_obd_safety.md`](./08_vehicle_networks_ews4_uds_and_obd_safety.md) | **PT-CAN, FlexRay, EWS4 Immobilizer, UDS/OBD-II & ISO 26262 Safety** — `MultiCAN` & `ERAY` FlexRay frames, FIPS-197 AES-128 EWS4 challenge-response, DSM/DFES 24-bit BMW DTC fault memory, UDS `0x19`/`0x22`/`0x27`/`0x2F`/`0x31` & OBD-II modes, and EGAS Level 2/3 torque monitoring. |
-| **09** | [`09_flashing_checksums_verification_and_bringing_it_to_life.md`](./09_flashing_checksums_verification_and_bringing_it_to_life.md) | **4-Layer PFLASH Checksums, Packaging, Bench Flashing & Verification** — Bosch MEVD17.2.9 SWE/SGBMID headers, 4-layer CRC/signature layout, bench boot-mode flashing, and deterministic SIL/HIL verification harnesses. |
+| **03** | [`03_pcp2_coprocessor_and_gpta_microcode.md`](./03_pcp2_coprocessor_and_gpta_microcode.md) | **TC1797 PCP2 Coprocessor & GPTA0/1/LTCA2 Microcode** — Offloading microsecond-accurate 60-2 crank-angle events to the TC1797 `PCP2` RISC coprocessor (`CMEM` `0xF006_0000` 128-word microcode, `PRAM` `0xF005_0000` Ch0–Ch3 mailboxes, 9× `TOS=1` SRNs, `BIV=0x8007_B000`, and `1P`/`2P`/`3P` direct-injection scheduling). |
+| **04** | [`04_inputs_sensors_adc_fadc_and_waveforms.md`](./04_inputs_sensors_adc_fadc_and_waveforms.md) | **All N20B20O0 Inputs: Crank/Cam Sync, SAR ADC, CJ125 & FADC Knock DSP** — 60-2 CKP & 4-window CMP 720° phase lock, every 12-bit `ADC0..2` sensor transfer curve (MAF, MAP, TMAP, Rail, TPS, Pedal, NTCs, Oil, Vbat), Bosch `CJ125` LSU 4.9 wideband O2, and TC1797 `FADC` (`0xF010_0400`) 6.5 kHz crank-window knock detection with embedded oscillograms. |
+| **05** | [`05_outputs_power_stages_asics_and_waveforms.md`](./05_outputs_power_stages_asics_and_waveforms.md) | **All N20B20O0 Outputs: Power Stages, Companion ASICs & Waveforms** — Bosch `HDEV5` 65 V peak-and-hold DI injectors (`MSC0`), smart ignition coils (`<=4500 µs` dwell safety clamp), Valvetronic III 3-phase BLDC, Dual VANOS 300 Hz solenoids, EWG & DK H-bridges, HPFP MSV, BSD 1-wire EWP, and Bosch `CY320`/`R2S2` 16×4 SPI Q&A watchdog + OL/SCG/SCB/OT fault readback. |
+| **06** | [`06_engine_control_physics_calmaps_and_adaptations.md`](./06_engine_control_physics_calmaps_and_adaptations.md) | **Engine Control Physics, 3D Calibration Maps, Transients & Adaptations** — Torque-based control, pure-integer bilinear 2D/3D interpolation over all 8 N20B20O0 maps (`VE`, `ZWGRU`, `LAMFA`, `PLSOL`, `HUBEV`, `WNWSE`/`WNWSA`, `WL_ECT`, `SZOUT`) + `"N20C"` CAL-flash override, wall-wetting & DFCO, EGT/cat thermal protection (`λ=0.78`), STFT/LTFT/octane learning, and `DFLASH` `"NVM1"` CRC-32 persistence. |
+| **07** | [`07_vehicle_buses_flexray_can_ews4_and_variants.md`](./07_vehicle_buses_flexray_can_ews4_and_variants.md) | **Vehicle Buses (PT-CAN, FlexRay ERAY), EWS4 AES-128 & Variant Coding** — `MultiCAN` 500 kbps frames, FlexRay `ERAY` (`0xF001_0000`, 80 MHz, Slot 103), FIPS-197 AES-128 `EWS4` immobilizer & DFLASH ISN handshake, KL15/KL50 Start-Button state machine, and runtime BMW N20/N26 variant coding (`N26 PremAir`, `ZF8HP`/`6MT`, `RWD`/`xDrive`, `US/EU/CN GPF`). |
+| **08** | [`08_diagnostics_dsm_plausibility_obd_and_uds.md`](./08_diagnostics_dsm_plausibility_obd_and_uds.md) | **Diagnostics: DSM/DFES, 24 Sensor Plausibility Monitors, OBD-II & UDS** — Bosch DSM/DFES (`1,327` DFC→DTC24 mappings & Freeze Frames), all 24 electrical/rationality sensor monitors (`M00..M23`) + FIM inhibition, crank-accel misfire & ISO 26262 EGAS L2/L3 safety, and complete UDS (`547` DIDs, `0x19`/`0x22`/`0x27`/`0x2F`/`0x31`) + OBD-II Modes `0x01`/`0x02`/`0x06`/`0x09`. |
+| **09** | [`09_bosch_checksums_flashing_and_donor_dyno_guide.md`](./09_bosch_checksums_flashing_and_donor_dyno_guide.md) | **4-Layer Bosch Checksums, CG FC200 Bench Flashing & Donor Dyno Bring-Up** — 4 MB PFLASH map (`BTLD+OTP` vs `ASW0`/`ASW1`/`CAL`), 100% offline 4-layer checksum math (`0x1000`/`0x1010`/`0x1001`, `0xFADECAFE→0xCAFEAFFE`, `0xDEADBEEF`, chain links), CG FC200 Checksum-OFF bench flashing, donor DFLASH/ISN cloning, and loose-engine/on-car dyno safety checklist. |
 
 ---
 
@@ -49,12 +49,12 @@
 | Chapter | Companion Rust Modules (`src/`) & Tooling |
 | :---: | :--- |
 | **Ch. 01–02** | `lib.rs`, `regs.rs`, `scu.rs`, `ports.rs`, `tc1797.ld`, `llvm_ir_to_c.py`, `build_rust_dme.sh` |
-| **Ch. 03** | `crank.rs`, `pcp2.rs` |
-| **Ch. 04** | `actuators.rs`, `knock.rs` |
-| **Ch. 05** | `mechatronics.rs`, `thermal_transient.rs` |
-| **Ch. 06** | `sensors.rs`, `asic.rs`, `cy320.rs`, `plausibility.rs` |
-| **Ch. 07** | `control.rs`, `calmaps.rs`, `adaptations.rs`, `variants.rs` |
-| **Ch. 08** | `can.rs`, `flexray.rs`, `chassis.rs`, `ews4.rs`, `dsm.rs`, `uds.rs`, `uds_services.rs`, `obd_safety.rs` |
+| **Ch. 03** | `pcp2.rs` |
+| **Ch. 04** | `crank.rs`, `sensors.rs`, `knock.rs` |
+| **Ch. 05** | `actuators.rs`, `mechatronics.rs`, `asic.rs`, `cy320.rs` |
+| **Ch. 06** | `control.rs`, `calmaps.rs`, `thermal_transient.rs`, `adaptations.rs` |
+| **Ch. 07** | `can.rs`, `flexray.rs`, `ews4.rs`, `chassis.rs`, `variants.rs` |
+| **Ch. 08** | `dsm.rs`, `plausibility.rs`, `obd_safety.rs`, `uds.rs`, `uds_services.rs` |
 | **Ch. 09** | `tools/mevd1729_checksum.py`, `tools/package_rust_swe.py`, `tools/patch_fc200_pflash.py` |
 
 ---
